@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>German Intensive Plan – Begegnungen (A1–B1) + Erkundungen (B2–C1)</title>
+<title>German Intensive Plan – Begegnungen + Erkundungen</title>
 <style>
   /* ── FONTS ── */
   @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Sora:wght@300;400;500;600&display=swap');
@@ -28,7 +28,6 @@
     --r-lg:     16px;
   }
 
-  /* ── RESET ── */
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
@@ -40,10 +39,8 @@
     min-height: 100vh;
   }
 
-  /* ── LAYOUT ── */
   .app { max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem 6rem; }
 
-  /* ── HEADER ── */
   .hero {
     text-align: center;
     padding: 3rem 1rem 2.5rem;
@@ -71,7 +68,6 @@
     font-family: var(--mono);
   }
 
-  /* ── SECTION LABELS ── */
   .section-label {
     font-size: 10px;
     letter-spacing: .18em;
@@ -82,7 +78,6 @@
   }
   .section { margin-bottom: 2.5rem; }
 
-  /* ── CONTROL CARD ── */
   .control-card {
     background: var(--card);
     border: 1px solid var(--border);
@@ -112,13 +107,11 @@
     font-family: var(--sans);
     font-size: 14px;
     outline: none;
-    transition: border-color .2s;
   }
   .field input[type="date"]:focus,
   .field select:focus { border-color: var(--accent); }
   .field input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(.6); cursor: pointer; }
 
-  /* ── SLIDER SECTION ── */
   .slider-row {
     display: flex;
     align-items: center;
@@ -140,7 +133,6 @@
     text-align: right;
   }
 
-  /* ── STAT CARDS ── */
   .stats-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -162,7 +154,6 @@
   }
   .stat-label { font-size: 11px; color: var(--muted); font-family: var(--mono); margin-top: .3rem; }
 
-  /* ── PROGRESS BARS ── */
   .prog-wrap { margin-bottom: 1.1rem; }
   .prog-header {
     display: flex;
@@ -191,7 +182,6 @@
   .prog-fill.b2     { background: #34d399; }
   .prog-fill.c1     { background: #f5c842; }
 
-  /* ── COMPLETION DATE ── */
   .completion-date {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -205,7 +195,6 @@
   }
   .completion-date span { color: var(--accent3); font-size: 14px; }
 
-  /* ── CALENDAR CONTROLS ── */
   .cal-controls {
     display: flex;
     align-items: center;
@@ -223,7 +212,6 @@
     font-size: 13px;
     outline: none;
     width: 160px;
-    transition: border-color .2s;
   }
   .cal-controls input[type="search"]:focus { border-color: var(--accent); }
   .week-filter select {
@@ -237,7 +225,6 @@
     outline: none;
   }
 
-  /* ── WEEK BLOCK ── */
   .week-block { margin-bottom: 1.75rem; }
   .week-heading {
     font-family: var(--mono);
@@ -256,7 +243,6 @@
     gap: .85rem;
   }
 
-  /* ── SESSION CARD ── */
   .session-card {
     background: var(--card);
     border: 1px solid var(--border);
@@ -281,7 +267,6 @@
     border-color: var(--border);
   }
   .session-card:hover { border-color: var(--accent); transform: translateY(-1px); }
-  .session-card.done:hover { transform: none; }
 
   .session-top {
     display: flex;
@@ -310,7 +295,6 @@
   }
   .session-hours small { font-family: var(--mono); font-size: 11px; color: var(--muted); }
 
-  /* page allocations */
   .page-allocs { list-style: none; margin-bottom: .9rem; }
   .page-allocs li {
     font-size: 12px;
@@ -335,7 +319,6 @@
   .dot-b2 { background: #34d399; }
   .dot-c1 { background: #f5c842; }
 
-  /* checkbox */
   .done-row {
     display: flex;
     align-items: center;
@@ -346,7 +329,6 @@
   .done-row input[type="checkbox"] { accent-color: var(--accent3); width: 15px; height: 15px; cursor: pointer; }
   .done-row span { font-size: 12px; font-family: var(--mono); color: var(--muted); }
 
-  /* ── LEVEL STATUS ── */
   .levels-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
@@ -365,7 +347,6 @@
     margin-bottom: .7rem;
   }
   .level-emoji { font-size: 18px; }
-  .level-name-wrap {}
   .level-name { font-size: 13px; font-weight: 500; color: var(--text); }
   .level-book { font-size: 11px; font-family: var(--mono); color: var(--muted); }
   .level-card select {
@@ -380,7 +361,6 @@
     outline: none;
   }
 
-  /* ── BUTTONS ── */
   .btn-row {
     display: flex;
     gap: .75rem;
@@ -396,17 +376,17 @@
     font-family: var(--mono);
     font-size: 12px;
     cursor: pointer;
-    transition: background .15s, border-color .15s, transform .1s;
+    transition: background .15s, border-color .15s;
     letter-spacing: .04em;
   }
   .btn:hover { background: var(--card); border-color: var(--accent); }
-  .btn:active { transform: scale(.97); }
   .btn.danger { border-color: rgba(248,113,113,.35); color: var(--danger); }
   .btn.danger:hover { background: rgba(248,113,113,.08); border-color: var(--danger); }
   .btn.primary { border-color: var(--accent); color: var(--accent); }
   .btn.primary:hover { background: rgba(91,138,240,.1); }
+  .btn.success { border-color: var(--accent3); color: var(--accent3); }
+  .btn.success:hover { background: rgba(52,211,153,.1); }
 
-  /* ── EMPTY / ERROR ── */
   .empty {
     text-align: center;
     padding: 3rem 1rem;
@@ -415,7 +395,6 @@
     font-family: var(--mono);
   }
 
-  /* ── SCROLL TO TOP ── */
   .scroll-top {
     position: fixed;
     bottom: 1.5rem;
@@ -426,7 +405,6 @@
     border-radius: 50%;
     width: 38px; height: 38px;
     cursor: pointer;
-    font-size: 16px;
     display: flex; align-items: center; justify-content: center;
     opacity: 0;
     pointer-events: none;
@@ -435,14 +413,12 @@
   }
   .scroll-top.visible { opacity: 1; pointer-events: auto; }
 
-  /* ── RESPONSIVE ── */
   @media (max-width: 600px) {
     .hero h1 { font-size: 1.5rem; }
     .stats-grid { grid-template-columns: 1fr 1fr; }
     .sessions-row { grid-template-columns: 1fr; }
   }
 
-  /* ── TOAST ── */
   .toast {
     position: fixed;
     bottom: 5rem;
@@ -466,21 +442,52 @@
     transform: translateX(-50%) translateY(0);
   }
 
-  /* ── DIVIDER ── */
   .divider { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+
+  /* Email save panel */
+  .email-panel {
+    background: linear-gradient(135deg, rgba(91,138,240,0.08), rgba(167,139,250,0.05));
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .email-panel-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    letter-spacing: .1em;
+  }
+  .email-buttons {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
 </style>
 </head>
 <body>
 <div class="app">
 
-  <!-- HEADER -->
   <div class="hero">
     <div class="hero-eyebrow">Intensive Language Programme</div>
     <h1>German Study Planner<br><em>A1 → C1</em></h1>
     <div class="hero-sub">Begegnungen A1–B1 · Erkundungen B2–C1 · 1250 pages total</div>
   </div>
 
-  <!-- SECTION: CONFIG -->
+  <!-- EMAIL SAVE PANEL (Export/Import) -->
+  <div class="email-panel">
+    <div class="email-panel-title">📀 SAVE & SYNC YOUR PROGRESS</div>
+    <div class="email-buttons">
+      <button class="btn success" onclick="saveProgressToFile()">💾 Save Progress to File</button>
+      <button class="btn primary" onclick="loadProgressFromFile()">📂 Load Progress from File</button>
+      <button class="btn" onclick="emailProgressFile()">📧 Email Progress to Myself</button>
+    </div>
+    <div style="font-size: 11px; color: var(--muted); margin-top: 0.75rem; font-family: var(--mono);">
+      💡 Save your progress → email the file to yourself → load on any device
+    </div>
+  </div>
+
   <div class="section">
     <div class="section-label">Configuration</div>
     <div class="control-card">
@@ -500,20 +507,17 @@
     </div>
   </div>
 
-  <!-- SECTION: LEVEL STATUS -->
   <div class="section">
     <div class="section-label">Level Status</div>
     <div class="levels-grid" id="levelsGrid"></div>
   </div>
 
-  <!-- SECTION: STATS -->
   <div class="section">
     <div class="section-label">Summary</div>
     <div class="stats-grid" id="statsGrid"></div>
     <div class="completion-date" id="completionDate">–</div>
   </div>
 
-  <!-- SECTION: PROGRESS -->
   <div class="section">
     <div class="section-label">Progress</div>
     <div id="progressBars"></div>
@@ -521,7 +525,6 @@
 
   <hr class="divider">
 
-  <!-- SECTION: CALENDAR -->
   <div class="section">
     <div class="section-label">Weekly Schedule</div>
     <div class="cal-controls">
@@ -537,13 +540,12 @@
     <div id="calendarRoot"></div>
   </div>
 
-  <!-- ACTION BUTTONS -->
   <div class="btn-row">
-    <button class="btn primary" onclick="exportSchedule()">⬇ Export as text</button>
+    <button class="btn primary" onclick="exportSchedule()">⬇ Export Schedule as Text</button>
     <button class="btn danger" onclick="resetProgress()">↺ Reset all progress</button>
   </div>
 
-</div><!-- /app -->
+</div>
 
 <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <div class="toast" id="toast"></div>
@@ -560,22 +562,17 @@ const BOOKS = [
   { id:'c1', label:'C1', emoji:'📗', name:'Erkundungen C1',  pages:250, dotClass:'dot-c1', progClass:'c1' },
 ];
 
-/* Weekly sessions: day-of-week (4=Thu,5=Fri,6=Sat), offset from week-start,
-   label, time window, hours */
 const SESSION_TEMPLATES = [
   { dow:4, offsetDays:0, dayLabel:'THU', timeWindow:'5 PM → 3 AM', hours:10 },
   { dow:5, offsetDays:1, dayLabel:'FRI', timeWindow:'5 PM → 10 PM', hours:5  },
   { dow:6, offsetDays:2, dayLabel:'SAT', timeWindow:'7 PM → 12 AM', hours:5  },
 ];
 
-const TOTAL_PAGES = BOOKS.reduce((s,b)=>s+b.pages,0); // 1250
-const WEEKLY_HOURS = SESSION_TEMPLATES.reduce((s,t)=>s+t.hours,0); // 20
+const TOTAL_PAGES = BOOKS.reduce((s,b)=>s+b.pages,0);
+const WEEKLY_HOURS = SESSION_TEMPLATES.reduce((s,t)=>s+t.hours,0);
 
 const LS_PREFIX = 'dePlanner_';
 
-/* ═══════════════════════════════════════════════════════════════════
-   STATE helpers
-═══════════════════════════════════════════════════════════════════ */
 function lsGet(key, fallback) {
   try { const v = localStorage.getItem(LS_PREFIX+key); return v!==null ? JSON.parse(v) : fallback; }
   catch { return fallback; }
@@ -584,55 +581,69 @@ function lsSet(key, val) {
   try { localStorage.setItem(LS_PREFIX+key, JSON.stringify(val)); } catch {}
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   REACTIVE STATE
-═══════════════════════════════════════════════════════════════════ */
 let state = {
   startDate : lsGet('startDate', null),
   speed     : lsGet('speed', 10),
   levels    : lsGet('levels', {a1:'not_started',a2:'not_started',b1:'not_started',b2:'not_started',c1:'not_started'}),
-  sessions  : lsGet('sessions', {}),   // { 'sessionId': true/false }
+  sessions  : lsGet('sessions', {}),
 };
 
-/* ═══════════════════════════════════════════════════════════════════
-   SCHEDULE GENERATOR
-   Returns array of session objects with computed page allocations.
-═══════════════════════════════════════════════════════════════════ */
+function addDays(date, n) {
+  const d = new Date(date);
+  d.setDate(d.getDate() + n);
+  return d;
+}
+function fmt(date) {
+  return new Date(date).toLocaleDateString('en-GB', {day:'2-digit',month:'short',year:'numeric'});
+}
+function pct(part, total) {
+  return total > 0 ? Math.min(100, Math.round(part / total * 100)) : 0;
+}
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+function allocatePages(startPage, count) {
+  const result = [];
+  let remaining = count;
+  let globalIdx = startPage;
+  for (const book of BOOKS) {
+    if (remaining <= 0) break;
+    const bookStart = BOOKS.slice(0, BOOKS.indexOf(book)).reduce((s,b)=>s+b.pages,0);
+    const bookEnd   = bookStart + book.pages;
+    if (globalIdx >= bookEnd) continue;
+    if (globalIdx < bookStart) continue;
+    const posInBook  = globalIdx - bookStart;
+    const available  = book.pages - posInBook;
+    const take       = Math.min(remaining, available);
+    result.push({
+      book   : book,
+      from   : posInBook + 1,
+      to     : posInBook + take,
+    });
+    globalIdx += take;
+    remaining -= take;
+  }
+  return result;
+}
+
 function generateSchedule() {
   if (!state.startDate) return [];
-
-  const pph = state.speed; // pages per hour
+  const pph = state.speed;
   const totalHours = TOTAL_PAGES / pph;
   const totalWeeks = Math.ceil(totalHours / WEEKLY_HOURS);
-
-  /* compute how many pages of each book are "active"
-     (completed levels contribute 0 remaining pages, started = partial based on session done-state,
-      not_started = full pages available).
-     But for the calendar we always show the full plan from page 1 of each book regardless —
-     the "completed" flag just collapses them visually in progress. */
-
-  /* Build the sequential page stream: a flat cursor over all books */
   const sessions = [];
-  let pageCursor = 0; // global page index across all books
-
-  /* Determine starting page for plan based on completed/started levels */
-  /* We still build full schedule then mark which sessions are "skipped" */
-
+  let pageCursor = 0;
   for (let w = 0; w < totalWeeks; w++) {
     const weekStart = addDays(new Date(state.startDate), w * 7);
     for (const tmpl of SESSION_TEMPLATES) {
       const sessionDate = addDays(weekStart, tmpl.offsetDays);
       const pagesThisSession = tmpl.hours * pph;
-
-      /* allocate page ranges across books */
-      const allocs = allocatePages(pageCursor, pagesThisSession);
-      pageCursor += pagesThisSession;
-
-      if (pageCursor - pagesThisSession >= TOTAL_PAGES) break; // no more pages
-
-      /* clamp last session */
-      const effectivePages = Math.min(pagesThisSession, TOTAL_PAGES - (pageCursor - pagesThisSession));
-
+      const effectivePages = Math.min(pagesThisSession, TOTAL_PAGES - pageCursor);
+      if (effectivePages <= 0) break;
       sessions.push({
         id          : `w${w+1}_${tmpl.dayLabel}`,
         week        : w + 1,
@@ -642,9 +653,9 @@ function generateSchedule() {
         timeWindow  : tmpl.timeWindow,
         hours       : tmpl.hours,
         pages       : effectivePages,
-        allocs      : allocatePages(pageCursor - pagesThisSession, effectivePages),
+        allocs      : allocatePages(pageCursor, effectivePages),
       });
-
+      pageCursor += effectivePages;
       if (pageCursor >= TOTAL_PAGES) break;
     }
     if (pageCursor >= TOTAL_PAGES) break;
@@ -652,42 +663,6 @@ function generateSchedule() {
   return sessions;
 }
 
-/* allocatePages(startPage, count) → [{book, from, to}]
-   startPage is 0-based global index across the 1250-page stream */
-function allocatePages(startPage, count) {
-  const result = [];
-  let remaining = count;
-  let globalIdx = startPage;
-
-  for (const book of BOOKS) {
-    if (remaining <= 0) break;
-    const bookStart = BOOKS.slice(0, BOOKS.indexOf(book)).reduce((s,b)=>s+b.pages,0);
-    const bookEnd   = bookStart + book.pages;
-
-    if (globalIdx >= bookEnd) continue;       // haven't reached this book yet... wait, globalIdx might be past
-    if (globalIdx < bookStart) { continue; }  // not there yet
-
-    // pages available in this book from current position
-    const posInBook  = globalIdx - bookStart; // 0-based within book
-    const available  = book.pages - posInBook;
-    const take       = Math.min(remaining, available);
-
-    result.push({
-      book   : book,
-      from   : posInBook + 1,       // 1-based display
-      to     : posInBook + take,
-    });
-
-    globalIdx += take;
-    remaining -= take;
-  }
-  return result;
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   COMPUTED PROGRESS
-   Returns pages done per book based on which sessions are checked.
-═══════════════════════════════════════════════════════════════════ */
 function computeProgress(sessions) {
   const done = {}; BOOKS.forEach(b=>done[b.id]=0);
   for (const s of sessions) {
@@ -699,11 +674,6 @@ function computeProgress(sessions) {
   return done;
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   DOM BUILDERS
-═══════════════════════════════════════════════════════════════════ */
-
-/* Levels selector grid */
 function renderLevels() {
   const g = document.getElementById('levelsGrid');
   g.innerHTML = BOOKS.map(b => `
@@ -724,20 +694,15 @@ function renderLevels() {
   `).join('');
 }
 
-/* Stats */
 function renderStats(sessions) {
   const pph      = state.speed;
   const totalHrs = Math.ceil(TOTAL_PAGES / pph);
   const totalWks = Math.ceil(totalHrs / WEEKLY_HOURS);
   const progress = computeProgress(sessions);
   const pagesD   = Object.values(progress).reduce((s,v)=>s+v,0);
-
   const lastSession = sessions[sessions.length-1];
   let completionStr = '—';
-  if (lastSession) {
-    completionStr = `<span>${fmt(lastSession.date)} (${lastSession.dayLabel} session)</span>`;
-  }
-
+  if (lastSession) completionStr = `<span>${fmt(lastSession.date)} (${lastSession.dayLabel} session)</span>`;
   document.getElementById('statsGrid').innerHTML = `
     <div class="stat"><div class="stat-val">${TOTAL_PAGES}</div><div class="stat-label">total pages</div></div>
     <div class="stat"><div class="stat-val">${pph}</div><div class="stat-label">pages / hour</div></div>
@@ -746,122 +711,51 @@ function renderStats(sessions) {
     <div class="stat"><div class="stat-val">${WEEKLY_HOURS}</div><div class="stat-label">hours / week</div></div>
     <div class="stat"><div class="stat-val">${pagesD}</div><div class="stat-label">pages done</div></div>
   `;
-
-  document.getElementById('completionDate').innerHTML =
-    `Estimated completion: ${completionStr}`;
+  document.getElementById('completionDate').innerHTML = `Estimated completion: ${completionStr}`;
 }
 
-/* Progress bars */
 function renderProgress(sessions) {
   const progress = computeProgress(sessions);
   const totalDone = Object.values(progress).reduce((s,v)=>s+v,0);
-  let html = `
-    <div class="prog-wrap">
-      <div class="prog-header">
-        <span class="prog-name">Overall</span>
-        <span class="prog-count">${totalDone} / ${TOTAL_PAGES} pages</span>
-      </div>
-      <div class="prog-bar"><div class="prog-fill total" style="width:${pct(totalDone,TOTAL_PAGES)}%"></div></div>
-    </div>
-  `;
+  let html = `<div class="prog-wrap"><div class="prog-header"><span class="prog-name">Overall</span><span class="prog-count">${totalDone} / ${TOTAL_PAGES} pages</span></div><div class="prog-bar"><div class="prog-fill total" style="width:${pct(totalDone,TOTAL_PAGES)}%"></div></div></div>`;
   for (const b of BOOKS) {
     const done = progress[b.id] || 0;
-    html += `
-      <div class="prog-wrap">
-        <div class="prog-header">
-          <span class="prog-name">${b.emoji} ${b.name}</span>
-          <span class="prog-count">${done} / ${b.pages}</span>
-        </div>
-        <div class="prog-bar"><div class="prog-fill ${b.progClass}" style="width:${pct(done,b.pages)}%"></div></div>
-      </div>
-    `;
+    html += `<div class="prog-wrap"><div class="prog-header"><span class="prog-name">${b.emoji} ${b.name}</span><span class="prog-count">${done} / ${b.pages}</span></div><div class="prog-bar"><div class="prog-fill ${b.progClass}" style="width:${pct(done,b.pages)}%"></div></div></div>`;
   }
   document.getElementById('progressBars').innerHTML = html;
 }
 
-/* Calendar */
 function renderCalendar(sessions) {
   const root   = document.getElementById('calendarRoot');
   const filter = document.getElementById('weekFilter').value;
   const query  = (document.getElementById('searchInput').value || '').toLowerCase();
-
-  if (!sessions.length) {
-    root.innerHTML = '<div class="empty">Set a start date above to generate your schedule.</div>';
-    return;
-  }
-
-  /* group by week */
+  if (!sessions.length) { root.innerHTML = '<div class="empty">Set a start date above to generate your schedule.</div>'; return; }
   const byWeek = {};
-  for (const s of sessions) {
-    if (!byWeek[s.week]) byWeek[s.week] = [];
-    byWeek[s.week].push(s);
-  }
-
+  for (const s of sessions) { if (!byWeek[s.week]) byWeek[s.week] = []; byWeek[s.week].push(s); }
   const today = new Date(); today.setHours(0,0,0,0);
-
   let html = '';
   for (const [week, sess] of Object.entries(byWeek)) {
-    /* filter */
     const filtered = sess.filter(s => {
       const isDone = !!state.sessions[s.id];
       const isPast = s.date < today;
-
       if (filter === 'upcoming' && (isDone || isPast)) return false;
       if (filter === 'done' && !isDone) return false;
-
-      if (query) {
-        const text = s.allocs.map(a=>`${a.book.name} ${a.from} ${a.to}`).join(' ').toLowerCase();
-        if (!text.includes(query)) return false;
-      }
+      if (query) { const text = s.allocs.map(a=>`${a.book.name} ${a.from} ${a.to}`).join(' ').toLowerCase(); if (!text.includes(query)) return false; }
       return true;
     });
-
     if (!filtered.length) continue;
-
-    const weekStart = fmt(filtered[0].date);
-    html += `
-      <div class="week-block">
-        <div class="week-heading">Week ${week} — starts ${weekStart}</div>
-        <div class="sessions-row">
-          ${filtered.map(s=>sessionCard(s)).join('')}
-        </div>
-      </div>`;
+    html += `<div class="week-block"><div class="week-heading">Week ${week} — starts ${fmt(filtered[0].date)}</div><div class="sessions-row">${filtered.map(s=>sessionCard(s)).join('')}</div></div>`;
   }
-
   root.innerHTML = html || '<div class="empty">No sessions match your filter.</div>';
 }
 
-/* Single session card HTML */
 function sessionCard(s) {
   const isDone = !!state.sessions[s.id];
-  const allocsHtml = s.allocs.map(a=>`
-    <li>
-      <span class="book-dot ${a.book.dotClass}"></span>
-      <span>${a.book.name}: pp. ${a.from}–${a.to} <span style="color:var(--muted);opacity:.6">(${a.to-a.from+1} pp)</span></span>
-    </li>
-  `).join('');
-
-  return `
-    <div class="session-card ${s.dayClass}${isDone?' done':''}" id="card_${s.id}">
-      <div class="session-top">
-        <div class="session-date">${fmt(s.date)}</div>
-        <div class="session-day-badge">${s.dayLabel}</div>
-      </div>
-      <div class="session-time">${s.timeWindow}</div>
-      <div class="session-hours">${s.hours}h <small>study</small></div>
-      <ul class="page-allocs">${allocsHtml}</ul>
-      <label class="done-row">
-        <input type="checkbox" ${isDone?'checked':''} onchange="toggleSession('${s.id}',this.checked)">
-        <span>${isDone ? 'Completed ✓' : 'Mark as done'}</span>
-      </label>
-    </div>`;
+  const allocsHtml = s.allocs.map(a=>`<li><span class="book-dot ${a.book.dotClass}"></span><span>${a.book.name}: pp. ${a.from}–${a.to} <span style="color:var(--muted);opacity:.6">(${a.to-a.from+1} pp)</span></span></li>`).join('');
+  return `<div class="session-card ${s.dayClass}${isDone?' done':''}" id="card_${s.id}"><div class="session-top"><div class="session-date">${fmt(s.date)}</div><div class="session-day-badge">${s.dayLabel}</div></div><div class="session-time">${s.timeWindow}</div><div class="session-hours">${s.hours}h <small>study</small></div><ul class="page-allocs">${allocsHtml}</ul><label class="done-row"><input type="checkbox" ${isDone?'checked':''} onchange="toggleSession('${s.id}',this.checked)"><span>${isDone ? 'Completed ✓' : 'Mark as done'}</span></label></div>`;
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   MAIN RENDER
-═══════════════════════════════════════════════════════════════════ */
-let _sessions = []; // cached
-
+let _sessions = [];
 function render() {
   _sessions = generateSchedule();
   renderLevels();
@@ -870,18 +764,89 @@ function render() {
   renderCalendar(_sessions);
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   EVENT HANDLERS
-═══════════════════════════════════════════════════════════════════ */
+/* ──────────── NEW: SAVE/LOAD/EMAIL PROGRESS ──────────── */
+function getFullState() {
+  return {
+    version: "1.0",
+    exportedAt: new Date().toISOString(),
+    startDate: state.startDate,
+    speed: state.speed,
+    levels: state.levels,
+    sessions: state.sessions
+  };
+}
 
-/* Start date */
+function applyFullState(data) {
+  if (data.version) {
+    state.startDate = data.startDate;
+    state.speed = data.speed;
+    state.levels = data.levels;
+    state.sessions = data.sessions;
+    lsSet('startDate', state.startDate);
+    lsSet('speed', state.speed);
+    lsSet('levels', state.levels);
+    lsSet('sessions', state.sessions);
+    document.getElementById('startDate').value = state.startDate || '';
+    document.getElementById('speedSlider').value = state.speed;
+    document.getElementById('speedVal').textContent = state.speed + ' pp/hr';
+    render();
+    toast('Progress loaded successfully!');
+  } else {
+    toast('Invalid file format');
+  }
+}
+
+function saveProgressToFile() {
+  const data = getFullState();
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a');
+  const url = URL.createObjectURL(blob);
+  a.href = url;
+  a.download = `german-progress-${new Date().toISOString().slice(0,19).replace(/:/g, '-')}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('Progress saved to file!');
+}
+
+function loadProgressFromFile() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'application/json';
+  input.onchange = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        applyFullState(data);
+      } catch(err) {
+        toast('Error reading file');
+      }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+function emailProgressFile() {
+  const data = getFullState();
+  const jsonStr = JSON.stringify(data, null, 2);
+  const blob = new Blob([jsonStr], {type: 'application/json'});
+  const file = new File([blob], `german-progress-${new Date().toISOString().slice(0,10)}.json`, {type: 'application/json'});
+  const url = URL.createObjectURL(file);
+  const mailto = `mailto:?subject=My German Study Progress&body=I've attached my progress file. Save it and use "Load Progress" on the planner.&attachment=${encodeURIComponent(url)}`;
+  window.location.href = mailto;
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast('Opening email... attach the file manually if needed');
+}
+/* ──────────────────────────────────────────────────────── */
+
 document.getElementById('startDate').addEventListener('change', function() {
   state.startDate = this.value;
   lsSet('startDate', state.startDate);
   render();
 });
-
-/* Speed slider */
 const slider = document.getElementById('speedSlider');
 const speedLabel = document.getElementById('speedVal');
 slider.value = state.speed;
@@ -892,53 +857,37 @@ slider.addEventListener('input', function() {
   lsSet('speed', state.speed);
   render();
 });
-
-/* Level status */
 function setLevel(id, val) {
   state.levels[id] = val;
   lsSet('levels', state.levels);
   render();
 }
-
-/* Session checkbox */
 function toggleSession(id, checked) {
   state.sessions[id] = checked;
   lsSet('sessions', state.sessions);
-  /* re-render just stats + progress (fast) */
   renderStats(_sessions);
   renderProgress(_sessions);
-  /* update card class without full re-render */
   const card = document.getElementById('card_'+id);
   if (card) card.classList.toggle('done', checked);
 }
-
-/* Filters */
 document.getElementById('weekFilter').addEventListener('change', () => renderCalendar(_sessions));
 document.getElementById('searchInput').addEventListener('input', () => renderCalendar(_sessions));
-
-/* Reset */
 function resetProgress() {
-  if (!confirm('Reset ALL session checkboxes? (Settings & dates are kept.)')) return;
+  if (!confirm('Reset ALL session checkboxes?')) return;
   state.sessions = {};
   lsSet('sessions', state.sessions);
   render();
   toast('Progress reset.');
 }
-
-/* Export */
 function exportSchedule() {
   if (!_sessions.length) { toast('Generate a schedule first.'); return; }
-  let out = 'GERMAN STUDY PLAN — A1→C1\n';
-  out += '='.repeat(50) + '\n';
-  out += `Speed: ${state.speed} pages/hour | Total: ${TOTAL_PAGES} pages\n\n`;
+  let out = 'GERMAN STUDY PLAN — A1→C1\n' + '='.repeat(50) + `\nSpeed: ${state.speed} pages/hour | Total: ${TOTAL_PAGES} pages\n\n`;
   let curWeek = 0;
   for (const s of _sessions) {
     if (s.week !== curWeek) { curWeek = s.week; out += `\n── WEEK ${s.week} ──\n`; }
     const done = state.sessions[s.id] ? '[X]' : '[ ]';
     out += `${done} ${fmt(s.date)} ${s.dayLabel} ${s.timeWindow} (${s.hours}h)\n`;
-    for (const a of s.allocs) {
-      out += `    ${a.book.name}: pp. ${a.from}–${a.to}\n`;
-    }
+    for (const a of s.allocs) out += `    ${a.book.name}: pp. ${a.from}–${a.to}\n`;
   }
   const blob = new Blob([out], {type:'text/plain'});
   const a    = document.createElement('a');
@@ -947,54 +896,17 @@ function exportSchedule() {
   a.click();
   toast('Exported!');
 }
-
-/* Scroll-to-top */
-window.addEventListener('scroll', () => {
-  document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 400);
-});
-
-/* ═══════════════════════════════════════════════════════════════════
-   UTILS
-═══════════════════════════════════════════════════════════════════ */
-function addDays(date, n) {
-  const d = new Date(date);
-  d.setDate(d.getDate() + n);
-  return d;
-}
-function fmt(date) {
-  return new Date(date).toLocaleDateString('en-GB', {day:'2-digit',month:'short',year:'numeric'});
-}
-function pct(part, total) {
-  return total > 0 ? Math.min(100, Math.round(part / total * 100)) : 0;
-}
-function toast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'), 2200);
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   INIT
-═══════════════════════════════════════════════════════════════════ */
-
-/* Pre-fill start date from localStorage */
-if (state.startDate) {
-  document.getElementById('startDate').value = state.startDate;
-}
-
-/* If no stored date, default to next Thursday */
+window.addEventListener('scroll', () => { document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 400); });
+if (state.startDate) document.getElementById('startDate').value = state.startDate;
 if (!state.startDate) {
   const today = new Date();
-  const day   = today.getDay(); // 0=Sun ... 4=Thu
-  const diff  = (4 - day + 7) % 7 || 7; // days until next Thursday
+  const diff  = (4 - today.getDay() + 7) % 7 || 7;
   const nextThu = addDays(today, diff);
   const iso = nextThu.toISOString().split('T')[0];
   document.getElementById('startDate').value = iso;
   state.startDate = iso;
   lsSet('startDate', iso);
 }
-
 render();
 </script>
 </body>
